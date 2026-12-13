@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a positive integer $n$ such that $n$ is squarefull and $n+1$ is cubefull?",
+      "id": "en-existence",
+      "lean_fragment": "∃ n : ℕ, 0 < n ∧ full 2 n ∧ full 3 (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $m$ and a positive integer $k$, say that $m$ is $k$-full if every prime divisor $p$ of $m$ satisfies $p^k \\mid m$.",
+      "id": "en-prime-divisibility",
+      "lean_fragment": "let full : ℕ → ℕ → Prop := fun k m =>\n  ∀ p : ℕ, Nat.Prime p → p ∣ m → p ^ k ∣ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Squarefull and cubefull mean $2$-full and $3$-full, respectively.",
+      "id": "en-thresholds",
+      "lean_fragment": "full 2 n ∧ full 3 (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在正整数 $n$",
+      "id": "zh-positive-domain",
+      "lean_fragment": "∃ n : ℕ, 0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "给定正整数 $m$ 和正整数 $k$，若 $m$ 的每个素因子 $p$ 都满足 $p^k \\mid m$，则称 $m$ 为 $k$-满数。平方满数和立方满数分别指 $2$-满数和 $3$-满数。",
+      "id": "zh-fullness",
+      "lean_fragment": "let full : ℕ → ℕ → Prop := fun k m =>\n  ∀ p : ℕ, Nat.Prime p → p ∣ m → p ^ k ∣ m\n∃ n : ℕ, 0 < n ∧ full 2 n ∧ full 3 (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在正整数 $n$，使得 $n$ 是平方满数且 $n+1$ 是立方满数？",
+      "id": "zh-ordered-adjacency",
+      "lean_fragment": "full 2 n ∧ full 3 (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d2353ab1642d76d8a5e955a3a7d48449d1bad15f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the order and both exponent thresholds for a single pair of consecutive positive integers. A proof supplies a qualifying pair, and a disproof answers the authors’ question about impossibility.",
+      "credit": "Paul Erdős and Ronald L. Graham pose the question on printed page 68 of their 1980 monograph. David Turturean gave the conditional finiteness argument using the ordinary abc conjecture in April 2026. Theofil Xeff’s July 2026 note gives an explicit bound under Baker’s version of that conjecture and credits GPT 5.6 Sol high with nearly all of the proof development. https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64 https://www.erdosproblems.com/forum/thread/366#post-5393 https://theofilxeff.github.io/Erdos_366.pdf#page=1 https://theofilxeff.github.io/Erdos_366.pdf#page=4",
+      "motivation": "Consecutive integers are coprime. The question asks whether the first can have every prime factor occurring to at least the second power while its successor has every prime factor occurring to at least the third power.",
+      "statement": "Does there exist a positive integer $n$ such that $n$ is squarefull and $n+1$ is cubefull?",
+      "title": "Erdős and Graham’s question on a squarefull number followed by a cubefull number"
+    },
+    "zh": {
+      "contribution": "形式化陈述固定了同一对相邻正整数的先后顺序和各自的素因子指数门槛。证明给出一对符合条件的数，否证回答作者的无解提问。",
+      "credit": "Paul Erdős 与 Ronald L. Graham 在 1980 年合著书的印刷页第 68 页提出此问。David Turturean 于 2026 年 4 月给出普通 abc 猜想下的有限性论证。Theofil Xeff 同年 7 月的署名短文给出 Baker 显式 abc 猜想下的数值上界，并披露证明开发几乎全部由 GPT 5.6 Sol high 完成。 https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64 https://www.erdosproblems.com/forum/thread/366#post-5393 https://theofilxeff.github.io/Erdos_366.pdf#page=1 https://theofilxeff.github.io/Erdos_366.pdf#page=4",
+      "motivation": "相邻正整数互素。若前项每个素因子的指数至少为二，后项每个素因子的指数至少为三，还能找到这样的一对吗？",
+      "statement": "是否存在正整数 $n$，使得 $n$ 是平方满数且 $n+1$ 是立方满数？",
+      "title": "埃尔德什与格雷厄姆关于平方满数后紧接立方满数的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-082145-A515-ACubefullNumberFollowsASquarefullNumber",
+  "review_scope": {
+    "boundary_cases": "零因正性被排除，避免零和一产生形式见证。一在左侧满足空积判据，右侧的二因其素因子二的指数为一而失败。指数等于门槛时计为满足。",
+    "correspondence": {
+      "conclusion": "给定一组满足左门槛二和右门槛三的相邻正整数即可证明目标。目标的否定排除每一组这样的有序相邻数，并回答原书的无解提问。",
+      "correspondence": "两种语言与管理详情逐字段一致。冻结 Lean 去掉封装后与管理详情的命题主体一致。固定上游 Erdos366.erdos_366 的 Nat.Full 在正整数上等价于冻结稿使用的全称素因子整除式。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/366.lean#L34-L35",
+      "definitions": "若 m 的素因子分解中 p 的准确指数为 α，Bₖ(m) 只保留 α≥k 的完整因子 p^α。它等于 m 当且仅当每个素因子 p 都满足 p^k∣m。",
+      "hypotheses": "n 为任意正整数。n+1 自动为正，门槛二与三是固定参数。冻结命题的见证条件完全由正性、满数性质和后继关系组成。",
+      "reviewer": "site-review-58tB2Uh64ycNdxql0AtyiVbyD2MTD6jCe57Wzvv_coE",
+      "scope": "只覆盖第 68 页第一道混合满数问题。双方立方满的见证可通过减弱左侧门槛给出本题见证。反向唯一性、双方平方满的无穷性以及带 abc 假设的候选上界各有自己的目标。",
+      "source_statement": "1980 年第 68 页先定义 Bₖ，再询问 B₂(n)=n 与 B₃(n+1)=n+1 组成的系统是否无解。冻结稿选择此系统的存在性作为闭命题。 https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64"
+    },
+    "dependencies": "数学对应依赖唯一素因数分解、自然数运算及素数幂整除。冻结文件依赖 Mathlib 的基本记号和定义。本次核验为静态读源与 KaTeX 验证，Lean 准入由题仓 CI 给出。",
+    "domains": "外层见证 n、被检验的被除数 m、门槛 k 和素数候选 p 在 Lean 中均为自然数。n 的正性保证两项 m 都为正，素性前提限定素因子量化。",
+    "nonvacuity": "左侧和右侧各有满足单独门槛的正整数。共同见证必须通过相邻性和双方的整除检验。例如八与九因九只有平方满而未通过冻结顺序。",
+    "preparer": "site-publication-d2353ab1642d76d8a5e955a3a7d48449d1bad15f",
+    "reviewer": "site-review-58tB2Uh64ycNdxql0AtyiVbyD2MTD6jCe57Wzvv_coE",
+    "source_sha256": "2afa906ab281e45c3c144554d8a979097d747b3dc0e3bb432dcee7ad85c4c0ea",
+    "target_digest": "bd6638112389386012326596d07e1b968422af27f0d8d82900353c16c77e4736"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Printed page 68, first mixed-fullness question below equation (3).",
+    "path": "README.md",
+    "prior_credit": "David Turturean observed an abc-conditional finiteness result in April 2026. Theofil Xeff gave an explicit upper bound under Baker’s explicit abc conjecture in Theorem 1 of the July 2026 note.",
+    "revision": "d2353ab1642d76d8a5e955a3a7d48449d1bad15f",
+    "sha256": "2afa906ab281e45c3c144554d8a979097d747b3dc0e3bb432dcee7ad85c4c0ea"
+  },
+  "source_digest": "2afa906ab281e45c3c144554d8a979097d747b3dc0e3bb432dcee7ad85c4c0ea",
+  "sources": {
+    "README.md": {
+      "sha256": "2afa906ab281e45c3c144554d8a979097d747b3dc0e3bb432dcee7ad85c4c0ea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet full : ℕ → ℕ → Prop := fun k m =>\n  ∀ p : ℕ, Nat.Prime p → p ∣ m → p ^ k ∣ m\n∃ n : ℕ, 0 < n ∧ full 2 n ∧ full 3 (n + 1)\n)\n",
+    "state": "preparing",
+    "target_digest": "bd6638112389386012326596d07e1b968422af27f0d8d82900353c16c77e4736"
+  },
+  "target_id": "proposition"
+}
