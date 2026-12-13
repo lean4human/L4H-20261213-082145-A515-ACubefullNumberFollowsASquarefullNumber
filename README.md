@@ -16,11 +16,11 @@ For a positive integer $m$ and a positive integer $k$, say that $m$ is $k$-full 
 
 Authors: Paul Erdős, Ronald L. Graham
 
-Location: Printed page 68, in the paragraph defining the full part of an integer, the first mixed-fullness question.
+Location: Printed page 68, first mixed-fullness question below equation (3).
 
 David Turturean observed an abc-conditional finiteness result in April 2026. Theofil Xeff gave an explicit upper bound under Baker’s explicit abc conjecture in Theorem 1 of the July 2026 note.
 
-Previous manuscript commit: `02f49f9106134b1ebef96aa5795e49b31d11c986`
+Previous manuscript commit: `730673babb744ca4a49a0f4aa1b91e7a0b3ffb74`
 
 ## 中文题名
 
