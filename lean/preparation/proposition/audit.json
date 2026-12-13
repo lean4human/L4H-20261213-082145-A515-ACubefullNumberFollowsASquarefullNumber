@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "正自然数从一开始。一没有素因子且满足自身的平方满条件，后继二的素因子二只出现一次，故这一对失败。",
+      "clause": "en-existence",
+      "conclusion": "证明这个闭命题给出原系统的一组正整数解。证明其否定即对原书「是否无解」给出肯定答案。",
+      "definitions": "平方满指 n 的每个素因子指数至少为二，立方满指后继的每个素因子指数至少为三。",
+      "dependencies": "从书中 B₂(n)=n 和 B₃(n+1)=n+1 转到整除式依赖正整数的素因数分解唯一性与自然数后继的通常解释。",
+      "hypotheses": "0 < n 是见证的取值条件。原书所问的这组等式把偶数或奇数都纳入，也无需假定任何形式的 abc 猜想。",
+      "nonvacuity": "证明存在要求同一 n 的正性和两个满数判据共同成立。分别给出某个平方满数和某个立方满数仍缺相邻见证。",
+      "quantifiers": "最外层只取一个存在量化的正整数 n。两个满数条件里的素数分别在各自条件内全称量化。",
+      "scope_and_credit": "登记 Paul Erdős 与 Ronald L. Graham 合著原书第 68 页的第一道混合满数问句。1980 年是可核实的出处年份。 https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 时素因子集合为空，原书乘积按空积等于一，Lean 的全称蕴涵也成立。",
+      "clause": "en-prime-divisibility",
+      "conclusion": "每个满足两个前提的 p 都必须有 p ^ k ∣ m。只要一个素因子的指数小于 k，整个判据立即失败。",
+      "definitions": "原书乘积在 p 的准确指数 α 至少为 k 时保留整个 p^α。因此 Bₖ(m)=m 与每个素因子满足 p^k∣m 等价。",
+      "dependencies": "固定 Formal Conjectures 的 Nat.Full 遍历 m.primeFactors。对正 m，集合成员等价于 Nat.Prime p 与 p ∣ m 同时成立。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/Data/Nat/Full.lean#L28-L31",
+      "hypotheses": "Nat.Prime p 保证底数是素数，p ∣ m 限定为当前 m 的素因子。两个应用中的 m 与 k 都严格为正。",
+      "nonvacuity": "m 大于一必有一个素因子。例如 m=12 时底数三的指数为一，会使 k=2 的谓词失败。",
+      "quantifiers": "局部函数以门槛 k 和被检验的数 m 为参数。固定这两项后，Lean 对每个自然数 p 统一检查两个前提。",
+      "scope_and_credit": "这里将 Erdős 和 Graham 的 full part 等式转写为逐素因子判据。目标实际调用的门槛是二和三。 https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "二的三次幂八同时满足两个门槛。三的二次幂九满足门槛二，因三的三次幂不整除九而未达到门槛三。",
+      "clause": "en-thresholds",
+      "conclusion": "这两个常数让原书的 B₂ 等式约束左项，B₃ 等式约束右项。两项合取才刻画所问排列。",
+      "definitions": "full 2 是各素因子至少出现两次，full 3 是各素因子至少出现三次。指数超过相应门槛也符合。",
+      "dependencies": "素数的各次幂满足指数较小者整除指数较大者。用该整除关系可得每个立方满正整数同时平方满。",
+      "hypotheses": "第一项的底数整除 n 时用二次幂判定，第二项的底数整除 n+1 时用三次幂判定。",
+      "nonvacuity": "门槛三在平方满数中给出严格更强的约束。例如正整数七十二的素因子指数是三和二，故只满足门槛二。",
+      "quantifiers": "二和三是两个指定常数。外层 n 一旦选定，素因子仍须逐个满足相应常数规定的门槛。",
+      "scope_and_credit": "门槛来自合著原书正向问句中的下标二与三。Erdős 1976 年第 31 页的双方门槛均为三，属于相关的更强存在条件。 https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64 https://old.renyi.hu/~p_erdos/1976-39.pdf#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零被严格不等式排除。若允许零，所有素数幂都整除零，而后继一没有素因子，零会成为形式上的见证。",
+      "clause": "zh-positive-domain",
+      "conclusion": "一个正整数就足以回答存在性。全局否证则须覆盖每个正整数及其对应的后继。",
+      "definitions": "ℕ 在 Lean 中含零。0 < n 将其限为原书在正整数素因子分解语境中使用的取值域。",
+      "dependencies": "自然数顺序给出 n 正时 n+1 至少为二。整除定义使任意自然数整除零，而素数无法整除一。",
+      "hypotheses": "同一个 n 满足严格正性和后续两项性质。正性也保证后继为正，可对其使用正整数的分解判据。",
+      "nonvacuity": "正性本身可由 n=1 满足，故定义域有元素。证明仍须在该域中找到同时满足两个门槛的 n。",
+      "quantifiers": "存在量词在全体自然数上绑定 n，严格不等式把可用见证精确缩到全部正整数，保留任意大的候选。",
+      "scope_and_credit": "正整数范围与两位作者第 68 页的 full part 等式一致。冻结稿明确写出了原文素因子分解语境中的取值域。 https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当指数恰好是门槛时整除仍成立。例如三的二次幂使九满足平方满，二的三次幂使八满足立方满。",
+      "clause": "zh-fullness",
+      "conclusion": "对每个相应的素因子，m 可被 p 的指定次幂整除。每个 p 的实际指数都须达到本项统一的门槛。",
+      "definitions": "p^k∣m 等价于 m 的准确素因子指数 vₚ(m) 至少为 k。按唯一分解，只有所有指数都达标时 full part 才等于 m。",
+      "dependencies": "唯一分解允许从 m 比较各素数幂的指数。Lean 直接使用 Mathlib 的 Nat.Prime、自然数幂与整除表示这些局部条件。",
+      "hypotheses": "两次调用的被除数分别是正数 n 与 n+1。对任一 p 先检查其为素数及其整除对应被除数。",
+      "nonvacuity": "同一个数可含多个不同指数。例如一百零八的素因子指数为二与三，判定时这两个指数都要同固定门槛比较。",
+      "quantifiers": "文字对任意一对正参数解释判据。冻结目标把 k 实例化两次，并在各个 m 的条件内部逐个量化素数。",
+      "scope_and_credit": "中文定义等价地呈现原书的 full part 记法，术语与 Bloom 的第 366 号条目所用指数门槛相符。 https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64 https://www.erdosproblems.com/366#content",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "八和九满足反向要求。按冻结目标检验时，后项九含指数仅为二的素因子三，故这对不合格。",
+      "clause": "zh-ordered-adjacency",
+      "conclusion": "给定见证须产生由平方满数起始并由立方满数结束的一对。两个位置的整除要求可由各自分解验证。",
+      "definitions": "自然数 n+1 是紧接在 n 之后的整数。合取的第一项检验 n 的平方满性，第二项检验后继的立方满性。",
+      "dependencies": "相邻整数的互素性可用于条件有限性推导。冻结目标本身以自然数加一、正性与逐素因子整除构成闭命题。",
+      "hypotheses": "n 与 n+1 必互素，互素性由差为一推出。目标直接用后继表达原书排列，所需满数条件都写进合取。",
+      "nonvacuity": "若 n 为偶数则 4 整除 n。若 n 为奇数则 8 整除 n+1。每种奇偶性都对其偶数一项产生实际约束。",
+      "quantifiers": "两个判据共享同一个存在见证 n。第二个被检验的数由 n 的后继确定，无需另选后件变量。",
+      "scope_and_credit": "第 68 页同页相邻的反向唯一性问句有自己的排列和指定值八。第 366 号主问与冻结顺序相同。 https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64 https://www.erdosproblems.com/366#content",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c72d3f31cded5004c14562e91cf5fe97e38ec337d8581eee35012b242960155",
+  "repository": "lean4human/L4H-20261213-082145-A515-ACubefullNumberFollowsASquarefullNumber",
+  "reviewer_operation": "site-review-58tB2Uh64ycNdxql0AtyiVbyD2MTD6jCe57Wzvv_coE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 6 版冻结 README 的 Source attribution 下的 Location、管理详情的 targetRegistration.locator、首条引文的英文定位均明确指向印刷页第 68 页式 (3) 下方的第一道混合满数问题。中文引文同样定位于该式之后的第一问。原书扫描的 PDF 第 64 页证实这是询问正向排列是否无解的独立问题，位于满数部分定义之后。原书引文登记 Paul Erdős 与 Ronald L. Graham 为共同提出者，以 1980 作为可核实的出处年份。Bloom 的第 366 号定位指向现代目录主问。 https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64 https://www.erdosproblems.com/366#content\n\n第三条引文的 open-as-of 链接已落到 PDF 第 1 页摘要。该页题署日期为 2026 年 7 月 22 日，摘要确实称同一顺序的存在性为开放问题。管理详情的主定位与英文预览一致，中英文定位都将第 1 页摘要的开放陈述与第 4 页定理 1 的条件上界写明。定理 1 假定 Baker 的显式 abc 猜想，并给任一满足满数条件的正整数一个严格上界。该条引文的角色和日期与所指原文相符。 https://theofilxeff.github.io/Erdos_366.pdf#page=1 https://theofilxeff.github.io/Erdos_366.pdf#page=4\n\n按原书定义，正整数的满数部分保留全部指数达到门槛的完整素数幂。由唯一分解，任何被省略的素数幂都会使满数部分有不同的素因子指数。满数部分等于原整数当且仅当每个素因子的指数都达到门槛。取一对正整数及其后继，左项用二，右项用三，就得到冻结 Lean 的同一个存在命题。证明给出原系统的解，否证回答原书的无解提问。原书紧随其后的反向唯一性问题和 Erdős 1976 年关于两个立方满数的提问各有自己的满数门槛。 https://www.math.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64 https://old.renyi.hu/~p_erdos/1976-39.pdf#page=7 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/366.lean#L30-L35\n\n归功与原件一致。David Turturean 在 2026 年 4 月 14 日的讨论中用普通 abc 猜想推出本题候选有限。相邻数的根积受分别开平方与开立方所得乘积控制，故在普通 abc 不等式中可以选择足够小的正参数，令后继的整体指数小于一。Theofil Xeff 的署名短文给出更具体的条件上界，摘要披露证明开发几乎全部由 GPT 5.6 Sol high 完成。两项条件结果只约束潜在见证的大小。现有引文的角色与原题归功、目录转述和截至指定日期的开放记录相符。 https://www.erdosproblems.com/forum/thread/366#post-5393 https://theofilxeff.github.io/Erdos_366.pdf#page=1 https://theofilxeff.github.io/Erdos_366.pdf#page=4\n\n管理详情和冻结稿保留了相同的双语题名、题面、假设与出处。KaTeX 0.19.1 严格模式重新渲染两种语言各十二处公式，MathML 核对覆盖后继、指数、整除和两个门槛。目标字节与第 3 版一致，重算的 SHA-256 等于本版审核坐标。数学锚点取自本版冻结稿，Lean 采用静态读源。",
+  "source_digest": "2afa906ab281e45c3c144554d8a979097d747b3dc0e3bb432dcee7ad85c4c0ea",
+  "target_id": "proposition"
+}
