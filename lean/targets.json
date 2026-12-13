@@ -15,14 +15,14 @@
       "state": "preparing",
       "target_digest": "bd6638112389386012326596d07e1b968422af27f0d8d82900353c16c77e4736",
       "source": {
-        "revision": "730673babb744ca4a49a0f4aa1b91e7a0b3ffb74",
+        "revision": "d2353ab1642d76d8a5e955a3a7d48449d1bad15f",
         "path": "README.md",
-        "sha256": "194ea16e68f36ea9c6b170a3982f02140d5a607ac7b6086c8f62e98c15f9349e",
+        "sha256": "2afa906ab281e45c3c144554d8a979097d747b3dc0e3bb432dcee7ad85c4c0ea",
         "authors": [
           "Paul Erdős",
           "Ronald L. Graham"
         ],
-        "locator": "Printed page 68, in the paragraph defining the full part of an integer, the first mixed-fullness question.",
+        "locator": "Printed page 68, first mixed-fullness question below equation (3).",
         "prior_credit": "David Turturean observed an abc-conditional finiteness result in April 2026. Theofil Xeff gave an explicit upper bound under Baker’s explicit abc conjecture in Theorem 1 of the July 2026 note."
       },
       "reading": {
